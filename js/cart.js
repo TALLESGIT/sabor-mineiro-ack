@@ -630,13 +630,10 @@ function sendWhatsAppOrder() {
         message += `\n*TOTAL:* $${totalPrice}.00 USD\n`;
         message += `*Customer:* ${name}\n`;
         message += `*Delivery Address:* ${address} (Nantucket)\n`;
-        message += `💳 *PAYMENT METHOD:*\n`;
-        message += `⚡ *Zelle:* 508-694-8382 (5086948382)\n`;
-        message += `💵 *Cash:* Accepted upon delivery\n`;
         const mapUrl = (customerLocation && customerLocation.mapUrl)
             ? customerLocation.mapUrl
             : `https://maps.google.com/?q=${encodeURIComponent(address)}`;
-        message += `📍 *Google Maps (GPS / Route):* ${mapUrl}\n`;
+        message += `*Google Maps (GPS / Route):* ${mapUrl}\n`;
         message += `\n_Awaiting confirmation and estimated delivery time!_`;
     } else {
         message = `*Olá! Gostaria de fazer um pedido no Sabor Mineiro ACK!*\n\n`;
@@ -651,13 +648,10 @@ function sendWhatsAppOrder() {
         message += `\n*VALOR TOTAL:* $${totalPrice}.00 USD\n`;
         message += `*Cliente:* ${name}\n`;
         message += `*Endereço para entrega:* ${address}\n`;
-        message += `💳 *FORMAS DE PAGAMENTO:*\n`;
-        message += `⚡ *Chave Zelle:* 508-694-8382 (5086948382)\n`;
-        message += `💵 *Dinheiro (Cash):* No momento da entrega\n`;
         const mapUrl = (customerLocation && customerLocation.mapUrl)
             ? customerLocation.mapUrl
             : `https://maps.google.com/?q=${encodeURIComponent(address)}`;
-        message += `📍 *Google Maps (GPS / Rota):* ${mapUrl}\n`;
+        message += `*Google Maps (GPS / Rota):* ${mapUrl}\n`;
         message += `\n_Aguardando confirmação e tempo estimado de entrega!_`;
     }
 

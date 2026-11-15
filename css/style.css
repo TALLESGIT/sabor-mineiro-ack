@@ -73,6 +73,23 @@ html {
     animation: pulse-glow 3s infinite;
 }
 
+/* Brilho Pulsante Suave e Elegante para a Caixa do Zelle */
+@keyframes zelle-glow {
+    0%, 100% {
+        border-color: rgba(168, 85, 247, 0.3);
+        box-shadow: 0 0 8px rgba(168, 85, 247, 0.15);
+    }
+    50% {
+        border-color: rgba(216, 180, 254, 0.85);
+        box-shadow: 0 0 22px rgba(168, 85, 247, 0.4);
+    }
+}
+
+.zelle-glow-box {
+    animation: zelle-glow 2.6s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
 /* Canvas da Neve de Fundo */
 .snowflakes {
     position: fixed;
