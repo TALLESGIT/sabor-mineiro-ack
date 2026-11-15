@@ -630,11 +630,13 @@ function sendWhatsAppOrder() {
         message += `\n*TOTAL:* $${totalPrice}.00 USD\n`;
         message += `*Customer:* ${name}\n`;
         message += `*Delivery Address:* ${address} (Nantucket)\n`;
-        message += `💵 *Payment:* Zelle or Cash\n`;
+        message += `💳 *PAYMENT METHOD:*\n`;
+        message += `⚡ *Zelle:* 508-694-8382 (5086948382)\n`;
+        message += `💵 *Cash:* Accepted upon delivery\n`;
         const mapUrl = (customerLocation && customerLocation.mapUrl)
             ? customerLocation.mapUrl
             : `https://maps.google.com/?q=${encodeURIComponent(address)}`;
-        message += `📍 *Google Maps (GPS / Rota):* ${mapUrl}\n`;
+        message += `📍 *Google Maps (GPS / Route):* ${mapUrl}\n`;
         message += `\n_Awaiting confirmation and estimated delivery time!_`;
     } else {
         message = `*Olá! Gostaria de fazer um pedido no Sabor Mineiro ACK!*\n\n`;
@@ -649,7 +651,9 @@ function sendWhatsAppOrder() {
         message += `\n*VALOR TOTAL:* $${totalPrice}.00 USD\n`;
         message += `*Cliente:* ${name}\n`;
         message += `*Endereço para entrega:* ${address}\n`;
-        message += `💵 *Pagamento:* Zelle ou Cash (Dinheiro)\n`;
+        message += `💳 *FORMAS DE PAGAMENTO:*\n`;
+        message += `⚡ *Chave Zelle:* 508-694-8382 (5086948382)\n`;
+        message += `💵 *Dinheiro (Cash):* No momento da entrega\n`;
         const mapUrl = (customerLocation && customerLocation.mapUrl)
             ? customerLocation.mapUrl
             : `https://maps.google.com/?q=${encodeURIComponent(address)}`;
@@ -692,4 +696,49 @@ function resetCart() {
     renderCartSummary();
     updateCartBadge();
     updateOrderButton();
+}
+
+/**
+ * Copia o número/chave Zelle (5086948382) para a área de transferência do usuário
+ */
+function copyZelleKey() {
+    const key = "5086948382";
+    const isEn = (typeof getCurrentLanguage === 'function') && getCurrentLanguage() === 'en';
+
+    function onSuccess() {
+        const copiedLabel = isEn ? "Copied!" : "Copiado!";
+        const btnText = document.getElementById('copy-zelle-text');
+        if (btnText) {
+            const original = btnText.textContent;
+            btnText.textContent = copiedLabel;
+            setTimeout(() => { btnText.textContent = original; }, 2500);
+        }
+        if (typeof showToast === 'function') {
+            showToast(isEn ? "Zelle key copied: 508-694-8382!" : "Chave Zelle copiada: 508-694-8382!", "success");
+        }
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(key)
+            .then(onSuccess)
+            .catch(() => fallbackCopy(key, onSuccess));
+    } else {
+        fallbackCopy(key, onSuccess);
+    }
+}
+
+function fallbackCopy(text, callback) {
+    try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (callback) callback();
+    } catch (e) {
+        window.prompt("Copie o número do Zelle abaixo:", text);
+    }
 }
