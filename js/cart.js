@@ -693,10 +693,10 @@ function resetCart() {
 }
 
 /**
- * Copia o número/chave Zelle (5086948382) para a área de transferência do usuário
+ * Copia o número/chave Zelle (7729403676) para a área de transferência do usuário
  */
 function copyZelleKey() {
-    const key = "5086948382";
+    const key = "7729403676";
     const isEn = (typeof getCurrentLanguage === 'function') && getCurrentLanguage() === 'en';
 
     function onSuccess() {
@@ -708,7 +708,7 @@ function copyZelleKey() {
             setTimeout(() => { btnText.textContent = original; }, 2500);
         }
         if (typeof showToast === 'function') {
-            showToast(isEn ? "Zelle key copied: 508-694-8382!" : "Chave Zelle copiada: 508-694-8382!", "success");
+            showToast(isEn ? "Zelle key copied: 772-940-3676!" : "Chave Zelle copiada: 772-940-3676!", "success");
         }
     }
 
