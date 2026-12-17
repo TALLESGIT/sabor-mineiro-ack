@@ -25,7 +25,8 @@ if (process.env.DATABASE_URL) {
     const isLocalhost = process.env.DATABASE_URL.includes('localhost') || process.env.DATABASE_URL.includes('127.0.0.1');
     pool = new Pool({
         connectionString: process.env.DATABASE_URL,
-        ssl: isLocalhost ? false : { rejectUnauthorized: false }
+        ssl: isLocalhost ? false : { rejectUnauthorized: false },
+        connectionTimeoutMillis: 5000
     });
     console.log('🔌 Conectando ao PostgreSQL nativo via DATABASE_URL...');
 } else {
@@ -118,6 +119,7 @@ async function fetchProducts() {
  */
 async function persistProducts(products) {
     let savedInDB = false;
+    let dbError = null;
     if (pool) {
         try {
             await pool.query(`
@@ -128,8 +130,11 @@ async function persistProducts(products) {
             savedInDB = true;
             console.log('💾 Cardápio persistido permanentemente no PostgreSQL!');
         } catch (err) {
+            dbError = err.message;
             console.error('⚠️ Erro ao gravar no PostgreSQL:', err.message);
         }
+    } else {
+        dbError = 'DATABASE_URL não configurada';
     }
 
     try {
@@ -138,7 +143,7 @@ async function persistProducts(products) {
         console.warn('⚠️ Não foi possível gravar arquivo local:', e.message);
     }
 
-    return { savedInDB };
+    return { savedInDB, dbError };
 }
 
 /**
@@ -369,6 +374,33 @@ const server = http.createServer(async (req, res) => {
     }
 
     // =========================================================================
+    // API: Verificar Status Real do Banco de Dados PostgreSQL
+    // =========================================================================
+    if (pathname === '/api/db-status' && req.method === 'GET') {
+        if (!pool) {
+            return sendJSON(res, 200, {
+                dbConfigured: false,
+                dbConnected: false,
+                dbError: 'DATABASE_URL não configurada no servidor'
+            });
+        }
+        try {
+            await pool.query('SELECT 1');
+            return sendJSON(res, 200, {
+                dbConfigured: true,
+                dbConnected: true,
+                dbError: null
+            });
+        } catch (err) {
+            return sendJSON(res, 200, {
+                dbConfigured: true,
+                dbConnected: false,
+                dbError: err.message
+            });
+        }
+    }
+
+    // =========================================================================
     // API: Obter lista de produtos (PostgreSQL)
     // =========================================================================
     if (pathname === '/api/products' && req.method === 'GET') {
@@ -400,8 +432,11 @@ const server = http.createServer(async (req, res) => {
                 const result = await persistProducts(products);
                 sendJSON(res, 200, {
                     success: true,
-                    message: 'Cardápio salvo com sucesso!',
+                    message: result.savedInDB
+                        ? 'Cardápio salvo permanentemente no banco de dados!'
+                        : 'Salvo apenas temporariamente no disco (banco desconectado).',
                     savedInDB: result.savedInDB,
+                    dbError: result.dbError || null,
                     count: products.length
                 });
             } catch (err) {
