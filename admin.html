@@ -160,7 +160,7 @@
         <div id="db-status-alert" class="hidden rounded-2xl p-4 sm:p-5 mb-6 border transition">
         </div>
 
-        <!-- Banner de Dica -->
+        <!-- Banner de Dica e Backup -->
         <div class="glass-card rounded-2xl p-4 sm:p-5 mb-6 border border-amber-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 flex-shrink-0">
@@ -168,13 +168,24 @@
                 </div>
                 <div>
                     <h2 class="text-sm font-bold text-white">Como trocar a imagem de um produto?</h2>
-                    <p class="text-xs text-gray-400">Cole o link direto de uma foto da internet (ex: Unsplash) OU clique em <strong>"Enviar Foto do Dispositivo"</strong> para carregar do seu celular ou PC.</p>
+                    <p class="text-xs text-gray-400">Cole o link direto de uma foto da internet OU clique em <strong>"Enviar Foto do Celular / PC"</strong> (salva automaticamente).</p>
                 </div>
             </div>
-            <a href="index.html" target="_blank" class="text-xs text-amber-400 hover:text-amber-300 font-semibold underline flex items-center gap-1 flex-shrink-0">
-                <span>Ver cardápio ao vivo</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            </a>
+            <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                <button type="button" onclick="exportMenuBackup()" class="text-xs bg-white/5 hover:bg-white/15 text-gray-200 border border-white/10 px-3 py-1.5 rounded-xl font-semibold flex items-center gap-1.5 transition cursor-pointer" title="Baixar arquivo de backup do cardápio e fotos">
+                    <i class="fa-solid fa-download text-amber-400"></i>
+                    <span>Baixar Backup</span>
+                </button>
+                <label class="text-xs bg-white/5 hover:bg-white/15 text-gray-200 border border-white/10 px-3 py-1.5 rounded-xl font-semibold flex items-center gap-1.5 transition cursor-pointer" title="Restaurar cardápio de um arquivo .json salvo">
+                    <i class="fa-solid fa-upload text-emerald-400"></i>
+                    <span>Restaurar Backup</span>
+                    <input type="file" accept=".json,application/json" class="hidden" onchange="importMenuBackup(this)">
+                </label>
+                <a href="index.html" target="_blank" class="text-xs text-amber-400 hover:text-amber-300 font-semibold underline flex items-center gap-1 ml-1">
+                    <span>Ver cardápio</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+            </div>
         </div>
 
         <!-- Lista de Produtos -->
@@ -610,6 +621,59 @@
             } catch (err) {
                 console.warn('Não foi possível checar status do banco:', err);
             }
+        }
+
+        // Baixar arquivo de backup (.json) com todos os pratos e fotos
+        function exportMenuBackup() {
+            try {
+                const payload = {
+                    exportedAt: new Date().toISOString(),
+                    products: products
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `backup-sabor-mineiro-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('✅ Backup baixado com sucesso!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao gerar backup.', 'error');
+            }
+        }
+
+        // Restaurar cardápio a partir de um arquivo de backup (.json)
+        function importMenuBackup(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const list = Array.isArray(parsed) ? parsed : parsed.products;
+                    if (!Array.isArray(list) || list.length === 0) {
+                        showToast('Arquivo de backup inválido ou vazio.', 'error');
+                        return;
+                    }
+                    if (!confirm(`Restaurar ${list.length} produtos deste backup? Isso substituirá a lista atual.`)) {
+                        return;
+                    }
+                    products = list;
+                    renderProductCards();
+                    await saveAllProducts(false);
+                } catch (err) {
+                    console.error(err);
+                    showToast('Erro ao ler arquivo de backup.', 'error');
+                } finally {
+                    input.value = '';
+                }
+            };
+            reader.readAsText(file);
         }
 
         function escapeHtml(str) {

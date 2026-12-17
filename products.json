@@ -8,18 +8,18 @@
         "badgeColor": "bg-orange-600",
         "badgeIcon": "fa-star",
         "name": {
-            "pt": "Caldo de Frango com Milho",
-            "en": "Chicken & Corn Chowder (Caldo de Frango)"
+            "pt": "Caldo de Frango com Mandioca",
+            "en": "Chicken & Cassava Soup (Caldo de Frango)"
         },
         "description": {
-            "pt": "Frango desfiado suculento, caldo super cremoso de milho verde fresco, milho inteiro, cheiro-verde e temperos especiais de Minas Gerais. Perfeito para aquecer os dias frios.",
-            "en": "Juicy shredded chicken breast, silky sweet corn chowder, whole corn kernels, fresh scallions, and traditional Minas Gerais seasoning. Perfect for cold island days."
+            "pt": "Frango desfiado suculento, caldo super cremoso de frango com mandioca, temperos especiais de Minas Gerais. Perfeito para aquecer os dias frios.",
+            "en": "Juicy shredded chicken breast in a creamy cassava and chicken broth with traditional Minas Gerais seasoning. Perfect for cold island days."
         },
         "extra": {
-            "pt": "Acompanha cheiro-verde e torradas artesanais quentinhas",
-            "en": "Includes fresh herbs and warm artisanal toast"
+            "pt": "Cebolinha verde",
+            "en": "Fresh green onions"
         },
-        "price": 20,
+        "price": 15,
         "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
         "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Caldo+de+Frango",
         "active": true
@@ -34,19 +34,119 @@
         "badgeIcon": "fa-crown",
         "name": {
             "pt": "Caldo de Mandioca Especial",
-            "en": "Creamy Yucca & Bacon Soup (Caldo de Mandioca)"
+            "en": "Creamy Yucca & Beef Soup (Caldo de Mandioca)"
         },
         "description": {
-            "pt": "Mandioca selecionada extremamente aveludada, cozida lentamente com temperos caseiros, refogado de alho, cebola, bacon e cheiro-verde. Sabor marcante e inesquecível!",
-            "en": "Smooth, velvety cassava/yucca root slowly simmered with sautéed garlic, sweet onions, crispy bacon bits, and fresh herbs. Rich, hearty, and deeply satisfying!"
+            "pt": "Mandioca selecionada extremamente aveludada, cozida lentamente com temperos caseiros, refogado de alho, cebola e cheiro-verde. Sabor marcante e inesquecível!",
+            "en": "Smooth, velvety cassava/yucca root slowly simmered with homemade seasoning, sautéed garlic, onions, and fresh herbs. Rich, hearty, and deeply satisfying!"
         },
         "extra": {
-            "pt": "Acompanha torresmo / cheiro-verde e torradas",
-            "en": "Includes crispy bacon / fresh herbs and toast"
+            "pt": "Cebolinha verde",
+            "en": "Fresh green onions"
         },
         "price": 20,
         "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80",
         "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Caldo+de+Mandioca",
+        "active": true
+    },
+    {
+        "id": "file-fritas",
+        "badge": {
+            "pt": "Novidade",
+            "en": "New"
+        },
+        "badgeColor": "bg-emerald-600",
+        "badgeIcon": "fa-fire",
+        "name": {
+            "pt": "Filé com fritas",
+            "en": "Grilled Steak & Fries (Contra-Filé com Fritas)"
+        },
+        "description": {
+            "pt": "Deliciosa porção de filé com batata frita.",
+            "en": "Delicious portion of tender grilled strip steak served with crispy golden french fries."
+        },
+        "extra": {
+            "pt": "",
+            "en": ""
+        },
+        "price": 30,
+        "image": "assets/images/file-com-fritas.jpg",
+        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=File+com+Fritas",
+        "active": true
+    },
+    {
+        "id": "tilapia-fritas",
+        "badge": {
+            "pt": "Novidade",
+            "en": "New"
+        },
+        "badgeColor": "bg-emerald-600",
+        "badgeIcon": "fa-fire",
+        "name": {
+            "pt": "Isca de tilápia com batata frita",
+            "en": "Crispy Tilapia Strips & Fries"
+        },
+        "description": {
+            "pt": "Deliciosa porção de isca de tilápia com batatas fritas.",
+            "en": "Delicious portion of crispy seasoned tilapia strips served with golden french fries."
+        },
+        "extra": {
+            "pt": "",
+            "en": ""
+        },
+        "price": 30,
+        "image": "assets/images/isca-de-tilapia.jpg",
+        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Isca+de+Tilapia",
+        "active": true
+    },
+    {
+        "id": "frango-passarinho",
+        "badge": {
+            "pt": "Novidade",
+            "en": "New"
+        },
+        "badgeColor": "bg-emerald-600",
+        "badgeIcon": "fa-fire",
+        "name": {
+            "pt": "Frango a Passarinho Crocante",
+            "en": "Crispy Brazilian Fried Chicken Bites"
+        },
+        "description": {
+            "pt": "Crocantes pedaços de frango fritos na medida certa, temperados com alho e salsinha fresca. Uma explosão de sabor caseiro!",
+            "en": "Crispy bite-sized fried chicken pieces seasoned with garlic and fresh parsley. An explosion of homemade flavor!"
+        },
+        "extra": {
+            "pt": "",
+            "en": ""
+        },
+        "price": 25,
+        "image": "assets/images/frango-a-passarinho.jpg",
+        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Frango+a+Passarinho",
+        "active": true
+    },
+    {
+        "id": "combo-familia",
+        "badge": {
+            "pt": "Novidade",
+            "en": "New"
+        },
+        "badgeColor": "bg-emerald-600",
+        "badgeIcon": "fa-fire",
+        "name": {
+            "pt": "Combo Família",
+            "en": "Family Platter Combo"
+        },
+        "description": {
+            "pt": "Combo Sabor Mineiro Completo: com contra-Filé, Frango a passarinho, Tilápia e Fritas.",
+            "en": "Complete Sabor Mineiro Platter: grilled strip steak, crispy chicken bites, tilapia strips, and french fries."
+        },
+        "extra": {
+            "pt": "",
+            "en": ""
+        },
+        "price": 70,
+        "image": "assets/images/combo-familia.jpg",
+        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Combo+Familia",
         "active": true
     }
 ]
