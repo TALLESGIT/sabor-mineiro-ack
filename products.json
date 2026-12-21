@@ -50,6 +50,81 @@
         "active": true
     },
     {
+        "id": "sopa-legumes",
+        "badge": {
+            "pt": "Novidade",
+            "en": "New"
+        },
+        "badgeColor": "bg-emerald-600",
+        "badgeIcon": "fa-fire",
+        "name": {
+            "pt": "Sopa de Legumes Caseira",
+            "en": "Homemade Beef & Vegetable Soup"
+        },
+        "description": {
+            "pt": "Sopa bem quentinha e nutritiva preparada com carne em cubos macios, cenoura, batata, repolho, macarrão e autêntico tempero caseiro mineiro.",
+            "en": "Hearty, comforting homemade soup prepared with tender diced beef, carrots, potatoes, cabbage, pasta, and traditional Minas Gerais seasoning."
+        },
+        "extra": {
+            "pt": "Acompanha pãezinhos e cheiro-verde",
+            "en": "Includes sliced bread and fresh green onions"
+        },
+        "price": 20,
+        "image": "assets/images/sopa-de-legumes.jpg",
+        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Sopa+de+Legumes",
+        "active": true
+    },
+    {
+        "id": "feijoada",
+        "badge": {
+            "pt": "Clássico Brasileiro",
+            "en": "Brazilian Classic"
+        },
+        "badgeColor": "bg-amber-600",
+        "badgeIcon": "fa-crown",
+        "name": {
+            "pt": "Feijoada Completa",
+            "en": "Traditional Brazilian Feijoada"
+        },
+        "description": {
+            "pt": "Autêntica feijoada brasileira bem encorpada com feijão preto, carnes selecionadas e linguiça defumada, servida quentinha com arroz branco soltinho.",
+            "en": "Authentic slow-simmered Brazilian black bean stew with smoked sausage and savory cuts, served steaming hot with fluffy white rice."
+        },
+        "extra": {
+            "pt": "Acompanha farofa crocante, vinagrete, cheiro-verde e limão",
+            "en": "Includes toasted farofa, fresh vinaigrette salsa, green onions, and lime"
+        },
+        "price": 25,
+        "image": "assets/images/feijoada.jpg",
+        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Feijoada",
+        "active": true
+    },
+    {
+        "id": "carne-panela",
+        "badge": {
+            "pt": "Comida Caseira",
+            "en": "Homestyle Meal"
+        },
+        "badgeColor": "bg-orange-600",
+        "badgeIcon": "fa-star",
+        "name": {
+            "pt": "Carne de Panela",
+            "en": "Brazilian Braised Beef Stew (Carne de Panela)"
+        },
+        "description": {
+            "pt": "Carne bovina extremamente macia cozida lentamente no próprio molho caseiro com batatas e cenouras, servida com arroz branco soltinho.",
+            "en": "Tender slow-braised beef simmered in a rich homemade gravy with potatoes and carrots, served with fluffy white rice."
+        },
+        "extra": {
+            "pt": "Acompanha farofa crocante e cheiro-verde",
+            "en": "Includes toasted farofa and fresh green onions"
+        },
+        "price": 20,
+        "image": "assets/images/carne-de-panela.jpg",
+        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Carne+de+Panela",
+        "active": true
+    },
+    {
         "id": "file-fritas",
         "badge": {
             "pt": "Novidade",
@@ -58,20 +133,20 @@
         "badgeColor": "bg-emerald-600",
         "badgeIcon": "fa-fire",
         "name": {
-            "pt": "Filé com fritas",
-            "en": "Grilled Steak & Fries (Contra-Filé com Fritas)"
+            "pt": "Contra-Filé com Fritas",
+            "en": "Grilled Strip Steak & Fries (Contra-Filé)"
         },
         "description": {
-            "pt": "Deliciosa porção de filé com batata frita.",
-            "en": "Delicious portion of tender grilled strip steak served with crispy golden french fries."
+            "pt": "Suculentas tiras de contra-filé grelhadas na hora, acompanhadas de batata frita dourada e crocante, salsinha fresca e limão.",
+            "en": "Juicy, freshly grilled strip steak slices served with golden crispy french fries, fresh parsley, and lime wedges."
         },
         "extra": {
-            "pt": "",
-            "en": ""
+            "pt": "Acompanha molho especial da casa e limão",
+            "en": "Includes house special dipping sauce and lime"
         },
         "price": 30,
         "image": "assets/images/file-com-fritas.jpg",
-        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=File+com+Fritas",
+        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Contra-File+com+Fritas",
         "active": true
     },
     {
@@ -83,20 +158,20 @@
         "badgeColor": "bg-emerald-600",
         "badgeIcon": "fa-fire",
         "name": {
-            "pt": "Isca de tilápia com batata frita",
+            "pt": "Filé de Tilápia com Fritas",
             "en": "Crispy Tilapia Strips & Fries"
         },
         "description": {
-            "pt": "Deliciosa porção de isca de tilápia com batatas fritas.",
-            "en": "Delicious portion of crispy seasoned tilapia strips served with golden french fries."
+            "pt": "Crocantes iscas de filé de tilápia temperadas e fritas na hora, servidas com batata frita sequinha, limão e molho especial da casa.",
+            "en": "Crispy seasoned tilapia fillet strips fried to golden perfection, served with crispy french fries, fresh lime, and house dipping sauce."
         },
         "extra": {
-            "pt": "",
-            "en": ""
+            "pt": "Acompanha molho especial da casa e limão",
+            "en": "Includes house special dipping sauce and lime"
         },
         "price": 30,
         "image": "assets/images/isca-de-tilapia.jpg",
-        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Isca+de+Tilapia",
+        "imageFallback": "https://placehold.co/800x600/261c16/f39c12?text=Tilapia+com+Fritas",
         "active": true
     },
     {
@@ -108,16 +183,16 @@
         "badgeColor": "bg-emerald-600",
         "badgeIcon": "fa-fire",
         "name": {
-            "pt": "Frango a Passarinho Crocante",
-            "en": "Crispy Brazilian Fried Chicken Bites"
+            "pt": "Frango a Passarinho com Fritas",
+            "en": "Crispy Garlic Fried Chicken & Fries"
         },
         "description": {
-            "pt": "Crocantes pedaços de frango fritos na medida certa, temperados com alho e salsinha fresca. Uma explosão de sabor caseiro!",
-            "en": "Crispy bite-sized fried chicken pieces seasoned with garlic and fresh parsley. An explosion of homemade flavor!"
+            "pt": "Pedaços crocantes de frango fritos na medida certa, finalizados com alho dourado e salsinha fresca, acompanhados de batata frita.",
+            "en": "Crispy bite-sized Brazilian fried chicken topped with toasted golden garlic and fresh parsley, served with crispy french fries."
         },
         "extra": {
-            "pt": "",
-            "en": ""
+            "pt": "Acompanha cheiro-verde e limão",
+            "en": "Includes fresh herbs and lime wedges"
         },
         "price": 25,
         "image": "assets/images/frango-a-passarinho.jpg",
@@ -127,22 +202,22 @@
     {
         "id": "combo-familia",
         "badge": {
-            "pt": "Novidade",
-            "en": "New"
+            "pt": "Ideal para Compartilhar",
+            "en": "Great for Sharing"
         },
-        "badgeColor": "bg-emerald-600",
+        "badgeColor": "bg-orange-600",
         "badgeIcon": "fa-fire",
         "name": {
             "pt": "Combo Família",
             "en": "Family Platter Combo"
         },
         "description": {
-            "pt": "Combo Sabor Mineiro Completo: com contra-Filé, Frango a passarinho, Tilápia e Fritas.",
-            "en": "Complete Sabor Mineiro Platter: grilled strip steak, crispy chicken bites, tilapia strips, and french fries."
+            "pt": "Ideal para compartilhar! Travessa completa com contra-filé grelhado, frango a passarinho com alho, filé de tilápia crocante e bastante batata frita.",
+            "en": "Ideal for sharing! Generous platter featuring grilled strip steak, crispy garlic chicken bites, golden tilapia strips, and plenty of french fries."
         },
         "extra": {
-            "pt": "",
-            "en": ""
+            "pt": "Acompanha cheiro-verde e limão",
+            "en": "Includes fresh herbs and lime wedges"
         },
         "price": 70,
         "image": "assets/images/combo-familia.jpg",
